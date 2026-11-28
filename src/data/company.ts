@@ -3,7 +3,12 @@ export const company = {
   brand: 'D&Z Global',
   representative: '張 東',
   postalCode: '107-0061',
-  address: ['東京都港区北青山一丁目3番1号', 'アールキューブ青山3階'],
+  address: {
+    region: '東京都',
+    locality: '港区',
+    street: '北青山一丁目3番1号',
+    building: 'アールキューブ青山3階',
+  },
   phone: '03-6698-1273',
   phoneHref: 'tel:0366981273',
   mapHref: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('東京都港区北青山一丁目3番1号 アールキューブ青山')}`,

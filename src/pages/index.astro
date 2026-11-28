@@ -7,24 +7,10 @@ import ApproachSection from '../components/ApproachSection.astro';
 import CompanySection from '../components/CompanySection.astro';
 import ContactSection from '../components/ContactSection.astro';
 import SiteFooter from '../components/SiteFooter.astro';
-import { company } from '../data/company';
+import Seo from '../components/Seo.astro';
 import '@fontsource-variable/noto-sans-jp';
 import '../styles/global.scss';
 import '../styles/home.scss';
-
-const title = `${company.name} | 日本と海外の企業をつなぐ橋渡し`;
-const description = '海外企業と日本企業の橋渡しをするD&Z Global 株式会社。多国籍な人材と各分野の専門家の経験を生かし、人材の採用・育成を含む組織・人事支援、店舗・施設の運営支援、国際貿易、旅行事業などを展開しています。';
-const organization = {
-  '@context': 'https://schema.org',
-  '@type': 'Organization',
-  name: company.name,
-  telephone: '+81-3-6698-1273',
-  address: {
-    '@type': 'PostalAddress', postalCode: company.postalCode,
-    addressRegion: '東京都', addressLocality: '港区',
-    streetAddress: '北青山一丁目3番1号 アールキューブ青山3階', addressCountry: 'JP',
-  },
-};
 ---
 
 <!doctype html>
@@ -55,15 +41,8 @@ const organization = {
       }
     </style>
     <meta name="theme-color" content="#FFFFFF" />
-    <meta name="description" content={description} />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <meta property="og:site_name" content={company.name} />
-    <meta property="og:type" content="website" />
-    <meta property="og:locale" content="ja_JP" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>{title}</title>
-    <script type="application/ld+json" set:html={JSON.stringify(organization).replace(/</g, '\\u003c')} />
+    <Seo />
   </head>
   <body>
     <a class="skip-link" href="#main">本文へ移動する</a>

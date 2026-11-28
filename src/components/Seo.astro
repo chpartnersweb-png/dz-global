@@ -1,0 +1,69 @@
+---
+import { getImage } from 'astro:assets';
+import logo from '../assets/logo.png';
+import { company } from '../data/company';
+
+const title = `${company.name} | 海外展開・人材育成・店舗集客支援`;
+const description = `${company.name}は、日本と海外の企業をつなぐコンサルティング会社です。海外展開・国際取引、展示会や商談の通訳・翻訳、グローバル人材の採用・育成、店舗・施設の運営改善や集客を支援します。`;
+const canonical = Astro.site ? new URL('/', Astro.site) : undefined;
+const organizationLogo = canonical ? await getImage({ src: logo, width: 480, format: 'png' }) : undefined;
+const logoUrl = canonical && organizationLogo ? new URL(organizationLogo.src, canonical).href : undefined;
+const socialImageUrl = canonical ? new URL('/ogp-dz-global.jpg', canonical).href : undefined;
+const organizationId = canonical ? new URL('#organization', canonical).href : undefined;
+
+const organization = {
+  '@type': 'Organization',
+  '@id': organizationId,
+  name: company.name,
+  alternateName: company.brand,
+  description,
+  url: canonical?.href,
+  logo: logoUrl,
+  telephone: company.phone.replace(/^0/, '+81-'),
+  address: {
+    '@type': 'PostalAddress',
+    postalCode: company.postalCode,
+    addressRegion: company.address.region,
+    addressLocality: company.address.locality,
+    streetAddress: `${company.address.street} ${company.address.building}`,
+    addressCountry: 'JP',
+  },
+};
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    organization,
+    ...(canonical ? [{
+      '@type': 'WebSite',
+      '@id': new URL('#website', canonical).href,
+      name: company.name,
+      alternateName: company.brand,
+      url: canonical.href,
+      inLanguage: 'ja',
+      publisher: { '@id': organizationId },
+    }] : []),
+  ],
+};
+---
+
+<title>{title}</title>
+<meta name="description" content={description} />
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="ja_JP" />
+<meta property="og:site_name" content={company.name} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+{canonical && <link rel="canonical" href={canonical.href} />}
+{canonical && <meta property="og:url" content={canonical.href} />}
+{socialImageUrl && (
+  <>
+    <meta property="og:image" content={socialImageUrl} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${company.brand}のロゴと、白とネイビーの帯が交わるグラフィック`} />
+    <meta name="twitter:card" content="summary_large_image" />
+  </>
+)}
+<script type="application/ld+json" set:html={JSON.stringify(structuredData).replace(/</g, '\\u003c')} />
