@@ -201,13 +201,6 @@
 .contact-section__information {
   > p { font-size: 13px; line-height: 2; color: rgba($paper, .85); }
 }
-.contact-section__phone { display: flex; align-items: center; gap: 14px; width: fit-content; max-width: 100%; margin-top: 23px; min-height: 60px; border-bottom: 1px solid rgba($paper, .6);
-  > span:nth-child(2) { font-family: Arial, Helvetica, sans-serif; font-size: clamp(28px, 3vw, 45px); letter-spacing: -.035em; white-space: nowrap; }
-  > svg { margin-left: 10px; transition: transform .25s ease; }
-  &:hover > svg { transform: translate(3px, -3px); }
-}
-.contact-section__tel { font-family: Arial, Helvetica, sans-serif; font-size: 10px; letter-spacing: .06em; }
-.contact-section__phone-note { display: block; margin-top: 12px; font-size: 10px; letter-spacing: .035em; }
 
 .site-footer { padding: 0 0 30px; color: $paper; background: $ink; }
 .site-footer__top { display: flex; align-items: center; justify-content: space-between; gap: 32px; padding: 39px 0 34px; border-top: 1px solid rgba($paper, .25); }
@@ -233,8 +226,6 @@
   .consultation-needs { gap: 35px; }
   .support-flow > li { grid-template-columns: 35px .9fr 1.2fr; gap: 20px; }
   .contact-section__body { gap: 40px; }
-  .contact-section__phone { gap: 10px; }
-  .contact-section__phone > svg { margin-left: 0; width: 20px; }
 }
 @media (max-width: 767px) {
   .strengths-section { padding: 62px 0 0; }
@@ -325,10 +316,6 @@
   .contact-section__body { grid-template-columns: 1fr; gap: 30px; margin-top: 37px; }
   .contact-section__body h2 { font-size: clamp(30px, 8.4vw, 46px); line-height: 1.65; }
   .contact-section__information > p { font-size: 13px; }
-  .contact-section__phone { gap: 12px; margin-top: 20px; }
-  .contact-section__phone > span:nth-child(2) { font-size: clamp(25px, 7.8vw, 38px); }
-  .contact-section__phone > svg { margin-left: 3px; width: 20px; }
-  .contact-section__phone-note { font-size: 9px; }
   .site-footer { padding-bottom: 25px; }
   .site-footer__top { padding: 27px 0; gap: 17px; }
   .site-footer__brand { width: 96px; height: 96px; }
@@ -341,9 +328,6 @@
 @media (max-width: 359px) {
   .home-hero__message > p { font-size: 12px; }
   .home-hero__bottom > p { max-width: 133px; font-size: 6px; }
-  .contact-section__phone { gap: 8px; }
-  .contact-section__phone > span:nth-child(2) { font-size: 25px; }
-  .contact-section__phone > svg { width: 18px; margin-left: 0; }
 }
 
 // Compact layouts use the screen's height as well as its width.
