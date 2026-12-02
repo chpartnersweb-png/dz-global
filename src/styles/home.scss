@@ -202,6 +202,17 @@
   > p { font-size: 13px; line-height: 2; color: rgba($paper, .85); }
 }
 
+.contact-section__email {
+  display: inline-flex; flex-direction: column; align-items: flex-start; gap: 6px;
+  max-width: 100%; margin-top: 22px; padding-block: 6px;
+}
+.contact-section__email-label { font-size: 12px; }
+.contact-section__email-address {
+  font-family: Arial, Helvetica, sans-serif; font-size: clamp(16px, 3.8vw, 26px);
+  line-height: 1.35; overflow-wrap: anywhere; text-decoration: underline; text-underline-offset: .22em;
+}
+.contact-section__email:hover .contact-section__email-address { text-decoration-thickness: 2px; }
+
 .site-footer { padding: 0 0 30px; color: $paper; background: $ink; }
 .site-footer__top { display: flex; align-items: center; justify-content: space-between; gap: 32px; padding: 39px 0 34px; border-top: 1px solid rgba($paper, .25); }
 .site-footer__brand { display: inline-flex; align-items: center; justify-content: center; width: 112px; height: 112px; padding: 8px; background: $paper; }
@@ -213,6 +224,12 @@
   small { font-family: Arial, Helvetica, sans-serif; font-size: 10px; white-space: nowrap; }
 }
 .site-footer__company { margin-bottom: 5px; color: $paper; font-size: 12px; }
+.site-footer__email {
+  display: inline-flex; align-items: center; min-height: 44px; max-width: 100%;
+  font-family: Arial, Helvetica, sans-serif; font-size: 13px; color: $paper;
+  overflow-wrap: anywhere; text-decoration: underline; text-underline-offset: .24em;
+  &:hover { text-decoration-thickness: 2px; }
+}
 
 @media (max-width: 1199px) {
   .strengths-section__intro, .strength { grid-template-columns: .8fr 1.2fr; gap: 40px; }

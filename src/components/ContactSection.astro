@@ -1,3 +1,7 @@
+---
+import { company } from '../data/company';
+---
+
 <section class="contact-section" id="contact" aria-labelledby="contact-title">
   <div class="section-shell">
     <div class="section-label" data-reveal><span>CONTACT</span><span>お問い合わせ</span></div>
@@ -5,6 +9,10 @@
       <h2 id="contact-title" data-reveal>つなぎたい相手を、<br />聞かせてください。</h2>
       <div class="contact-section__information" data-reveal>
         <p>展示会での通訳、人材の採用・育成、社員の言語教育など、<br class="desktop-break" />日本と海外をつなぐ取り組みについてご相談ください。</p>
+        <a class="contact-section__email" href={company.emailHref}>
+          <span class="contact-section__email-label">メールでお問い合わせ</span>
+          <span class="contact-section__email-address">{company.email}</span>
+        </a>
       </div>
     </div>
   </div>

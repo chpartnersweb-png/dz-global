@@ -11,7 +11,11 @@ import { company } from '../data/company';
       <a class="site-footer__back" href="#top"><span lang="en">BACK TO TOP</span><span aria-hidden="true">↑</span></a>
     </div>
     <div class="site-footer__bottom">
-      <div><p class="site-footer__company">{company.name}</p><p>〒{company.postalCode} {company.address.region}{company.address.locality}{company.address.street} {company.address.building}</p></div>
+      <div>
+        <p class="site-footer__company">{company.name}</p>
+        <p>〒{company.postalCode} {company.address.region}{company.address.locality}{company.address.street} {company.address.building}</p>
+        <a class="site-footer__email" href={company.emailHref}>{company.email}</a>
+      </div>
       <small>© {new Intl.DateTimeFormat('en', { year: 'numeric', timeZone: 'Asia/Tokyo' }).format(new Date())} D&Z Global</small>
     </div>
   </div>

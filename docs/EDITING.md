@@ -2,13 +2,13 @@
 
 ## 会社情報・事業内容
 
-`src/data/company.ts` が会社名、住所、電話番号、電話発信先、地図リンク、事業10項目の編集元。
+`src/data/company.ts` が会社名、住所、お問い合わせメールアドレス、地図リンク、事業内容一覧の編集元。
 
 `src/data/support.ts` が通訳・言語教育・文化理解・人材の採用と育成の4つの支援内容、相談場面の例、支援の進め方の編集元。支援の説明や進め方は、クライアントの説明をもとに作成した提案文を含む。出典と補足の範囲は `docs/CONTENT-SOURCES.md` を参照。
 
 `src/data/strengths.ts` が、2026-11-06にクライアント提供文として受領した「私たちの強み」の編集元。導入文は `strengthsIntroduction`、各強みは `strengths` の `title`・`titleParts`・`expertise`・`paragraphs` で管理する。`titleParts` は改行制御用なので、連結した文字が `title` と一致するようにする。本文は推測で作った既存の提案文とは区別する。
 
-会社情報を変更すると、会社概要・お問い合わせ・フッターに反映される。住所の変更時は地図検索用の住所、`src/pages/index.astro` の構造化データの住所も変更する。電話番号の変更時は表示用番号、`tel:` 用番号、構造化データの国際表記を揃える。
+会社情報を変更すると、会社概要・お問い合わせ・フッターに反映される。住所の変更時は地図検索用の住所、`src/pages/index.astro` の構造化データの住所も変更する。お問い合わせメールアドレスを変更すると、お問い合わせセクション、フッター、構造化データにも反映される。
 
 社名のロゴ文字は `src/components/SiteHeader.astro`、`src/components/SiteFooter.astro`、`src/components/CorporateHero.astro`、`public/favicon.svg` にも記述がある。本文・ページメタ情報の社名も合わせて変更する。ヘッダーには株式会社を表示しない。
 
@@ -25,8 +25,8 @@
 | `src/components/BusinessSection.astro` | 4つの支援内容の開閉リスト、国・地域や企業の状況に合わせた支援イメージ |
 | `src/components/ApproachSection.astro` | 相談場面の例、支援の進め方 |
 | `src/components/CompanySection.astro` | 会社概要・地図リンク・事業10項目の開閉リスト |
-| `src/components/ContactSection.astro` | 電話お問い合わせ |
-| `src/components/SiteFooter.astro` | 社名・住所・ページ上部へのリンク |
+| `src/components/ContactSection.astro` | メールお問い合わせ |
+| `src/components/SiteFooter.astro` | 社名・住所・お問い合わせメール・ページ上部へのリンク |
 
 支援内容は `supportServices`、相談場面は `consultationExamples`、進め方は `supportSteps` を更新する。会社概要内の「事業内容一覧」は `activities` の10項目を元の順番で表示する。支援内容の説明と、元の事業10項目は別のデータとして管理する。
 
@@ -50,9 +50,9 @@
 
 ## 内容の追加
 
-設立年、資本金、許認可番号、実績、営業時間、メールアドレス、問い合わせフォームURL、公開ドメインは未提供。追加する場合は提供情報に基づいて記載する。
+設立年、資本金、許認可番号、実績、営業時間、問い合わせフォームURL、公開ドメインは未提供。追加する場合は提供情報に基づいて記載する。
 
-現在のお問い合わせ導線は電話。フォームを設置する場合は送信先と送信処理も実装する。
+現在のお問い合わせ先はメール。フォームを設置する場合は送信先と送信処理も実装する。
 
 ## SEOと公開URL
 

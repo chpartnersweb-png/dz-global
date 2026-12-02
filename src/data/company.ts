@@ -1,3 +1,5 @@
+const contactEmail = 'contact@dzglobal.co.jp';
+
 export const company = {
   name: 'D&Z Global 株式会社',
   brand: 'D&Z Global',
@@ -9,6 +11,8 @@ export const company = {
     street: '北青山一丁目3番1号',
     building: 'アールキューブ青山3階',
   },
+  email: contactEmail,
+  emailHref: `mailto:${contactEmail}`,
   phone: '03-6698-1273',
   phoneHref: 'tel:0366981273',
   mapHref: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('東京都港区北青山一丁目3番1号 アールキューブ青山')}`,
